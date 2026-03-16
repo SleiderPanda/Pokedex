@@ -3,6 +3,8 @@ import java.net.*;
 import java.io.*;
 import org.json.*;
 import javax.swing.JOptionPane;
+import java.awt.Image;
+import javax.swing.ImageIcon;
 public class Main {
     public static void main(String[] args) throws Exception {
         int option = 0;
@@ -35,8 +37,11 @@ public class Main {
                 pokedexPantalla.append("Nombre: ").append(json.getString("name")).append("\n");
                 pokedexPantalla.append("Altura: ").append(json.getInt("height")).append("\n");
                 pokedexPantalla.append("Peso: ").append(json.getInt("weight")).append("\n");
-                JOptionPane joptionPagina = new JOptionPane();
-                joptionPagina.showMessageDialog(null, pokedexPantalla.toString(), "Pokédex", JOptionPane.INFORMATION_MESSAGE);
+                String imagenurl = json.getJSONObject("sprites").getJSONObject("other").getJSONObject("official-artwork").getString("front_default");
+                ImageIcon imagenPokemon = new ImageIcon(new URL(imagenurl));
+                Image escalada = imagenPokemon.getImage().getScaledInstance(150, 150,Image.SCALE_SMOOTH);
+                ImageIcon imagenEscalada = new ImageIcon(escalada);
+                JOptionPane.showMessageDialog(null, pokedexPantalla.toString(), "Pokédex", JOptionPane.PLAIN_MESSAGE,imagenEscalada);
             }
             option = Integer.parseInt(JOptionPane.showInputDialog(null, menu.toString(), "Menú", JOptionPane.QUESTION_MESSAGE));
         } while (option != 2);
